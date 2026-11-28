@@ -13,7 +13,7 @@
 <style>
 /* Layout: lock-screen clone. Left info rail (weather, date, calendar), giant clock centred on the right. Single dark look. */
 :root{
-  --u:min(1vw,1.33vh);
+  --u:min(1vw,1.33vh);--u:min(1vw,1.33svh);
   --ink:#f4f1ff;
   --ink-soft:rgba(244,241,255,.72);
   --ink-faint:rgba(244,241,255,.45);
@@ -26,7 +26,7 @@
   --font-ui:"Inter Tight",-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
   color-scheme:dark;
 }
-html,body{height:100%}
+html,body{height:100%;height:100dvh}
 body{
   margin:0;overflow:hidden;color:var(--ink);font-family:var(--font-ui);
   background:var(--night);
@@ -52,10 +52,10 @@ body.night .photo{opacity:0}
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
 .dim{position:fixed;inset:0;z-index:5;background:#000;opacity:0;pointer-events:none;transition:opacity 2s}
 
-.screen{position:relative;z-index:2;height:100%;box-sizing:border-box;
+.screen{position:relative;z-index:2;height:100%;height:100dvh;box-sizing:border-box;
   display:grid;grid-template-columns:minmax(200px,22vw) 1fr;gap:2vw;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:3.2vh 3vh;}
+  padding-block:3.2svh calc(3svh + env(safe-area-inset-bottom,0px));}
 .rail{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));min-width:0;min-height:0;padding-left:3vw;height:100%;box-sizing:border-box;overflow:hidden}
 .box{display:flex;flex-direction:column;justify-content:center;gap:2vh;min-width:0;min-height:0}
 .loc{font-weight:600;font-size:clamp(14px,1.6vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:.4em}
@@ -106,7 +106,7 @@ body.night .photo{opacity:0}
 .radio{align-self:stretch;width:auto;max-width:100%;box-sizing:border-box;
   display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:20px;
   background:rgba(20,12,70,.35);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink)}
-.radio button{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:inherit;font:600 26px/1 var(--font-ui);cursor:pointer;display:grid;place-items:center;padding:0}
+.radio button{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:inherit;font:600 26px/1 var(--font-ui);cursor:pointer;display:grid;place-items:center;padding:0}
 .radio #rPlay{background:var(--ink);color:#221860}
 .radio #rPlay svg{width:20px;height:20px}
 .radio button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
