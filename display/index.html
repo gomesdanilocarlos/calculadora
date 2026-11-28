@@ -13,6 +13,7 @@
 <style>
 /* Layout: lock-screen clone. Left info rail (weather, date, calendar), giant clock centred on the right. Single dark look. */
 :root{
+  --u:min(1vw,1.33vh);
   --ink:#f4f1ff;
   --ink-soft:rgba(244,241,255,.72);
   --ink-faint:rgba(244,241,255,.45);
@@ -55,25 +56,25 @@ body.night .photo{opacity:0}
   display:grid;grid-template-columns:minmax(200px,22vw) 1fr;gap:2vw;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-block:3.2vh 3vh;}
-.rail{display:grid;grid-template-rows:repeat(4,1fr);min-width:0;padding-left:3vw;height:100%;box-sizing:border-box}
-.box{display:flex;flex-direction:column;justify-content:center;gap:3vh;min-width:0}
+.rail{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));min-width:0;min-height:0;padding-left:3vw;height:100%;box-sizing:border-box;overflow:hidden}
+.box{display:flex;flex-direction:column;justify-content:center;gap:2vh;min-width:0;min-height:0}
 .loc{font-weight:600;font-size:clamp(14px,1.6vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:.4em}
 .loc svg{width:.8em;height:.8em;flex:none}
 .now-temp{font-weight:600;font-size:clamp(48px,6.4vw,92px);line-height:.95;letter-spacing:-.02em;margin-top:.15em}
 .cond{display:flex;align-items:center;gap:.5em;font-weight:600;font-size:clamp(13px,1.35vw,19px);color:var(--ink)}
 .cond svg{width:1.4em;height:1.4em;flex:none}
-.fc{display:flex;flex-direction:column;gap:.55em;font-weight:600;font-size:clamp(13px,1.35vw,19px);font-variant-numeric:tabular-nums;max-width:15em}
+.fc{display:flex;flex-direction:column;gap:.5em;font-weight:600;font-size:clamp(12px,calc(1.35*var(--u)),19px);font-variant-numeric:tabular-nums;max-width:15em}
 .fr{display:flex;align-items:center;gap:.7em}
 .fr .dn{width:2.6em}
 .fr .ic{display:inline-flex;width:1.4em;height:1.4em}
 .fr .ic svg{width:100%;height:100%}
 .fr .lo{margin-left:auto;color:var(--ink-soft);text-align:right;min-width:1.6em}
 .fr .hi{text-align:right;min-width:2.2em}
-.date-big{display:flex;flex-direction:column;align-items:flex-start;gap:.1em;margin-top:1vh}
-.date-big .dow{font-weight:600;font-size:clamp(22px,2.6vw,38px)}
+.date-big{display:flex;flex-direction:column;align-items:flex-start;gap:.1em}
+.date-big .dow{font-weight:600;font-size:clamp(18px,calc(2.6*var(--u)),38px)}
 .date-big .dow span{color:var(--ink-soft)}
-.date-big .num{font-weight:700;font-size:clamp(64px,8.4vw,120px);line-height:.9;letter-spacing:-.03em}
-.cal{font-weight:600;font-size:clamp(11px,1.05vw,15px);font-variant-numeric:tabular-nums}
+.date-big .num{font-weight:700;font-size:clamp(48px,calc(8.4*var(--u)),120px);line-height:.9;letter-spacing:-.03em}
+.cal{font-weight:600;font-size:clamp(10px,calc(1.05*var(--u)),15px);font-variant-numeric:tabular-nums}
 .cal .m{letter-spacing:.06em;margin-bottom:.6em}
 .cal table{border-collapse:collapse}
 .cal th,.cal td{width:2.2em;height:1.8em;text-align:center;padding:0}
@@ -84,10 +85,10 @@ body.night .photo{opacity:0}
 .stage{display:flex;flex-direction:column;align-items:center;min-width:0;position:relative}
 .mid{display:flex;flex-direction:column;align-items:center;gap:3vh;margin-block:auto;padding-top:3vh;min-width:0;max-width:100%}
 .now{display:flex;align-items:center;gap:1.2vw;min-width:0;max-width:100%}
-.now .now-temp{font-size:clamp(60px,8vw,118px);margin:0}
+.now .now-temp{font-size:clamp(44px,calc(8*var(--u)),118px);margin:0}
 .now-side{display:flex;flex-direction:column;gap:.5vh;min-width:0}
 .greet-sub{display:block;font-weight:500;font-size:.62em;letter-spacing:0;color:var(--ink-soft);margin-top:.35em}
-.greet{font-family:"Dancing Script","Snell Roundhand","Brush Script MT",cursive;font-weight:700;font-size:clamp(24px,3.6vw,52px);line-height:1.1;white-space:nowrap;letter-spacing:0;color:var(--ink);text-wrap:balance;text-align:center}
+.greet{font-family:"Dancing Script","Snell Roundhand","Brush Script MT",cursive;font-weight:700;font-size:clamp(20px,calc(3.6*var(--u)),52px);line-height:1.1;white-space:nowrap;letter-spacing:0;color:var(--ink);text-wrap:balance;text-align:center}
 .top-date{font-weight:600;font-size:clamp(16px,1.9vw,26px);margin-top:1.2vh;color:var(--ink)}
 .clock{font-family:var(--font-clock);font-weight:200;color:var(--clock);
   font-size:min(36vh,24vw);line-height:1;letter-spacing:-.01em;margin-top:1vh;
@@ -105,7 +106,7 @@ body.night .photo{opacity:0}
 .radio{align-self:stretch;width:auto;max-width:100%;box-sizing:border-box;
   display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:20px;
   background:rgba(20,12,70,.35);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink)}
-.radio button{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:inherit;font:600 26px/1 var(--font-ui);cursor:pointer;display:grid;place-items:center;padding:0}
+.radio button{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:inherit;font:600 26px/1 var(--font-ui);cursor:pointer;display:grid;place-items:center;padding:0}
 .radio #rPlay{background:var(--ink);color:#221860}
 .radio #rPlay svg{width:20px;height:20px}
 .radio button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
