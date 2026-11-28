@@ -320,7 +320,12 @@ body.night{background:#000}
     {n:"Antena 1 São Paulo",q:"Antena 1",c:"BR",st:"São Paulo"},
     {n:"Alpha FM Goiânia",q:"Alpha FM",c:"BR",m:/goi/i},
     {n:"Máxima FM Goiânia",q:"Maxima",c:"BR",m:/goi/i},
-    {n:"96 FM Anápolis",u:"https://cast4.hoost.com.br:20079/stream"}
+    {n:"96 FM Anápolis",u:"https://cast4.hoost.com.br:20079/stream"},
+    {n:"98 FM Belo Horizonte",q:"98",c:"BR",m:/belo|98live|98 fm/i},
+    {n:"Alvorada FM BH",q:"Alvorada",c:"BR",m:/belo|94[,.]9/i},
+    {n:"Aruanã FM Barra do Garças",q:"Aruan",c:"BR"},
+    {n:"Conti FM Barra do Garças",q:"Conti",c:"BR",m:/barra/i},
+    {n:"Jovem Pan Barra do Garças",q:"Jovem Pan",c:"BR",m:/barra/i}
   ];
   const API=["https://de1.api.radio-browser.info","https://fi1.api.radio-browser.info","https://at1.api.radio-browser.info"];
   const au=$("rAudio");
@@ -333,7 +338,7 @@ body.night{background:#000}
     try{const c=localStorage.getItem("radio2:"+st.n);if(c)return c}catch(e){}
     for(const base of API){
       try{
-        const u=base+"/json/stations/search?name="+encodeURIComponent(st.q)+"&countrycode="+st.c+(st.st?"&state="+encodeURIComponent(st.st):"")+"&hidebroken=true&order=clickcount&reverse=true&limit=60";
+        const u=base+"/json/stations/search?name="+encodeURIComponent(st.q)+"&countrycode="+st.c+(st.st?"&state="+encodeURIComponent(st.st):"")+"&hidebroken=true&order=clickcount&reverse=true&limit="+(st.m?300:60);
         const r=await fetch(u);if(!r.ok)continue;
         let list=await r.json();
         if(st.m)list=list.filter(x=>st.m.test((x.name||"")+" "+(x.state||"")+" "+(x.homepage||"")));
